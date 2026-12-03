@@ -145,7 +145,10 @@
     <div class="card">
       <h2>Example Park Aerial Survey Map (1,000 km² Park)</h2>
       <svg class="map-svg" viewBox="0 0 400 180">
+        <!-- Park Boundary -->
         <rect x="10" y="12" width="380" height="152" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+        
+        <!-- 3 Survey Strips -->
         <rect x="55" y="12" width="36" height="152" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
         <line x1="73" y1="12" x2="73" y2="164" stroke="#92400e" stroke-dasharray="4 3" stroke-width="1.2"/>
         <rect x="182" y="12" width="36" height="152" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
@@ -157,15 +160,71 @@
         <text x="200" y="25" font-size="9" font-weight="bold" text-anchor="middle" fill="#78350f">Strip 2</text>
         <text x="327" y="25" font-size="9" font-weight="bold" text-anchor="middle" fill="#78350f">Strip 3</text>
 
-        <circle cx="64" cy="48" r="4" fill="#1b4332"/><circle cx="82" cy="70" r="4" fill="#1b4332"/>
-        <circle cx="66" cy="110" r="4" fill="#1b4332"/><circle cx="81" cy="138" r="4" fill="#1b4332"/>
-        <circle cx="190" cy="44" r="4" fill="#1b4332"/><circle cx="209" cy="65" r="4" fill="#1b4332"/>
-        <circle cx="192" cy="96" r="4" fill="#1b4332"/><circle cx="208" cy="128" r="4" fill="#1b4332"/>
-        <circle cx="318" cy="52" r="4" fill="#1b4332"/><circle cx="336" cy="82" r="4" fill="#1b4332"/>
-        <circle cx="319" cy="118" r="4" fill="#1b4332"/><circle cx="335" cy="145" r="4" fill="#1b4332"/>
+        <!-- 30 Live Elephants Inside Strips (Clustered into realistic family herds & pairs) -->
+        <!-- Strip 1 (9 dots: 1 herd of 5, 1 herd of 3, 1 lone bull) -->
+        <circle cx="62" cy="40" r="3.4" fill="#1b4332"/>
+        <circle cx="71" cy="37" r="3.4" fill="#1b4332"/>
+        <circle cx="81" cy="43" r="3.4" fill="#1b4332"/>
+        <circle cx="66" cy="49" r="3.4" fill="#1b4332"/>
+        <circle cx="77" cy="52" r="3.4" fill="#1b4332"/>
 
-        <circle cx="28" cy="60" r="3.5" fill="#94a3b8"/><circle cx="135" cy="88" r="3.5" fill="#94a3b8"/>
-        <circle cx="262" cy="55" r="3.5" fill="#94a3b8"/><circle cx="368" cy="120" r="3.5" fill="#94a3b8"/>
+        <circle cx="83" cy="95" r="3.4" fill="#1b4332"/>
+
+        <circle cx="63" cy="134" r="3.4" fill="#1b4332"/>
+        <circle cx="73" cy="138" r="3.4" fill="#1b4332"/>
+        <circle cx="67" cy="147" r="3.4" fill="#1b4332"/>
+
+        <!-- Strip 2 (11 dots: 2 pairs in north, large family herd of 7 in south) -->
+        <circle cx="191" cy="36" r="3.4" fill="#1b4332"/>
+        <circle cx="201" cy="42" r="3.4" fill="#1b4332"/>
+
+        <circle cx="208" cy="68" r="3.4" fill="#1b4332"/>
+        <circle cx="198" cy="74" r="3.4" fill="#1b4332"/>
+
+        <circle cx="190" cy="116" r="3.4" fill="#1b4332"/>
+        <circle cx="201" cy="119" r="3.4" fill="#1b4332"/>
+        <circle cx="211" cy="123" r="3.4" fill="#1b4332"/>
+        <circle cx="194" cy="128" r="3.4" fill="#1b4332"/>
+        <circle cx="205" cy="133" r="3.4" fill="#1b4332"/>
+        <circle cx="189" cy="139" r="3.4" fill="#1b4332"/>
+        <circle cx="201" cy="145" r="3.4" fill="#1b4332"/>
+
+        <!-- Strip 3 (10 dots: pair in north, herd of 6 in middle, pair in south) -->
+        <circle cx="334" cy="35" r="3.4" fill="#1b4332"/>
+        <circle cx="325" cy="41" r="3.4" fill="#1b4332"/>
+
+        <circle cx="316" cy="78" r="3.4" fill="#1b4332"/>
+        <circle cx="327" cy="81" r="3.4" fill="#1b4332"/>
+        <circle cx="337" cy="84" r="3.4" fill="#1b4332"/>
+        <circle cx="319" cy="90" r="3.4" fill="#1b4332"/>
+        <circle cx="330" cy="93" r="3.4" fill="#1b4332"/>
+        <circle cx="322" cy="101" r="3.4" fill="#1b4332"/>
+
+        <circle cx="318" cy="147" r="3.4" fill="#1b4332"/>
+        <circle cx="329" cy="152" r="3.4" fill="#1b4332"/>
+
+        <!-- 14 Elephants Outside Strips (Clustered into small groups & stragglers) -->
+        <!-- Left of Strip 1 (4 dots: herd of 3 + 1 straggler) -->
+        <circle cx="22" cy="52" r="3.2" fill="#64748b"/>
+        <circle cx="32" cy="56" r="3.2" fill="#64748b"/>
+        <circle cx="25" cy="64" r="3.2" fill="#64748b"/>
+        <circle cx="41" cy="126" r="3.2" fill="#64748b"/>
+
+        <!-- Between Strip 1 & 2 (3 dots: 1 herd of 3 near a watering spot) -->
+        <circle cx="136" cy="82" r="3.2" fill="#64748b"/>
+        <circle cx="147" cy="86" r="3.2" fill="#64748b"/>
+        <circle cx="140" cy="95" r="3.2" fill="#64748b"/>
+
+        <!-- Between Strip 2 & 3 (4 dots: 2 pairs) -->
+        <circle cx="242" cy="34" r="3.2" fill="#64748b"/>
+        <circle cx="252" cy="39" r="3.2" fill="#64748b"/>
+        <circle cx="284" cy="134" r="3.2" fill="#64748b"/>
+        <circle cx="293" cy="141" r="3.2" fill="#64748b"/>
+
+        <!-- Right of Strip 3 (3 dots: 1 small group of 3) -->
+        <circle cx="364" cy="64" r="3.2" fill="#64748b"/>
+        <circle cx="375" cy="69" r="3.2" fill="#64748b"/>
+        <circle cx="368" cy="77" r="3.2" fill="#64748b"/>
 
         <text x="200" y="175" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1e293b">
           Each Strip = 20 km long &times; 2.5 km wide (50 km² per strip)
@@ -178,7 +237,7 @@
           <div class="lbl">Total Sampled (3 &times; 50 km²)</div>
         </div>
         <div class="stat-box">
-          <div class="num">90</div>
+          <div class="num">30</div>
           <div class="lbl">Counted Inside Strips</div>
         </div>
         <div class="stat-box">
