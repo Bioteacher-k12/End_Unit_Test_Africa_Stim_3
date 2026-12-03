@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aerial Elephant Count &amp; Carcass Lab</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #fafaf8;
+      color: #1e293b;
+      padding: 10px;
+      line-height: 1.4;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid #1b4332;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .topbar {
+      background: #1b4332;
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .topbar h1 { font-size: 15px; font-weight: 700; }
+    .badge {
+      background: #d97706;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .intro-box {
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.45;
+    }
+    .intro-box strong { color: #1b4332; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 12px;
+      padding: 12px;
+    }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+      background: #ffffff;
+    }
+    .card h2 {
+      font-size: 13px;
+      color: #1b4332;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+    .map-svg {
+      width: 100%;
+      height: 215px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: 5px;
+      display: block;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .stat-box {
+      background: #f2f8f5;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 6px;
+      text-align: center;
+    }
+    .stat-box .num { font-size: 14px; font-weight: 800; color: #1b4332; }
+    .stat-box .lbl { font-size: 10.5px; color: #475569; font-weight: 600; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      margin-top: 4px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 6px;
+      text-align: left;
+    }
+    th { background: #f2f8f5; color: #1b4332; }
+    tr.selected-row { background: #fef3c7; }
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .pk-btn {
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      background: #f8fafc;
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .pk-btn.active {
+      background: #1b4332;
+      color: #ffffff;
+      border-color: #1b4332;
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <h1>Aerial Elephant Count &amp; Carcass Lab</h1>
+    <span class="badge">Example Survey Park: 50 km &times; 20 km (1,000 km²)</span>
+  </div>
+
+  <div class="intro-box">
+    <strong>About This Tool:</strong> Conservation biologists survey savanna parks from small airplanes—flying along narrow sample strips to estimate live elephant density and record dead carcasses.<br/>
+    <strong>How to Use It:</strong> Use the <strong>Example Park Survey Map</strong> on the left to practice calculating total population from flight strips. On the right, click any <strong>Park</strong> button to inspect final survey totals from four separate regional parks (Alpha, Beta, Gamma, and Delta).
+  </div>
+
+  <div class="grid">
+    <!-- Left Map -->
+    <div class="card">
+      <h2>Example Park Aerial Survey Map (1,000 km² Park)</h2>
+      <svg class="map-svg" viewBox="0 0 400 180">
+        <rect x="10" y="12" width="380" height="152" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+        <rect x="55" y="12" width="36" height="152" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+        <line x1="73" y1="12" x2="73" y2="164" stroke="#92400e" stroke-dasharray="4 3" stroke-width="1.2"/>
+        <rect x="182" y="12" width="36" height="152" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+        <line x1="200" y1="12" x2="200" y2="164" stroke="#92400e" stroke-dasharray="4 3" stroke-width="1.2"/>
+        <rect x="309" y="12" width="36" height="152" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+        <line x1="327" y1="12" x2="327" y2="164" stroke="#92400e" stroke-dasharray="4 3" stroke-width="1.2"/>
+
+        <text x="73" y="25" font-size="9" font-weight="bold" text-anchor="middle" fill="#78350f">Strip 1</text>
+        <text x="200" y="25" font-size="9" font-weight="bold" text-anchor="middle" fill="#78350f">Strip 2</text>
+        <text x="327" y="25" font-size="9" font-weight="bold" text-anchor="middle" fill="#78350f">Strip 3</text>
+
+        <circle cx="64" cy="48" r="4" fill="#1b4332"/><circle cx="82" cy="70" r="4" fill="#1b4332"/>
+        <circle cx="66" cy="110" r="4" fill="#1b4332"/><circle cx="81" cy="138" r="4" fill="#1b4332"/>
+        <circle cx="190" cy="44" r="4" fill="#1b4332"/><circle cx="209" cy="65" r="4" fill="#1b4332"/>
+        <circle cx="192" cy="96" r="4" fill="#1b4332"/><circle cx="208" cy="128" r="4" fill="#1b4332"/>
+        <circle cx="318" cy="52" r="4" fill="#1b4332"/><circle cx="336" cy="82" r="4" fill="#1b4332"/>
+        <circle cx="319" cy="118" r="4" fill="#1b4332"/><circle cx="335" cy="145" r="4" fill="#1b4332"/>
+
+        <circle cx="28" cy="60" r="3.5" fill="#94a3b8"/><circle cx="135" cy="88" r="3.5" fill="#94a3b8"/>
+        <circle cx="262" cy="55" r="3.5" fill="#94a3b8"/><circle cx="368" cy="120" r="3.5" fill="#94a3b8"/>
+
+        <text x="200" y="175" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1e293b">
+          Each Strip = 20 km long &times; 2.5 km wide (50 km² per strip)
+        </text>
+      </svg>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="num">150 km²</div>
+          <div class="lbl">Total Sampled (3 &times; 50 km²)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">90</div>
+          <div class="lbl">Counted Inside Strips</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">14</div>
+          <div class="lbl">Outside (Excluded)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Regional Carcass Table -->
+    <div class="card">
+      <h2>Regional Aerial Survey &amp; Habitat Log</h2>
+      <div class="filter-bar">
+        <button class="pk-btn active" onclick="highlightPark('all', this)">All Parks</button>
+        <button class="pk-btn" onclick="highlightPark('alpha', this)">Park Alpha</button>
+        <button class="pk-btn" onclick="highlightPark('beta', this)">Park Beta</button>
+        <button class="pk-btn" onclick="highlightPark('gamma', this)">Park Gamma</button>
+        <button class="pk-btn" onclick="highlightPark('delta', this)">Park Delta</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Park</th>
+            <th>Live</th>
+            <th>Carcasses</th>
+            <th>5-Yr Change</th>
+            <th>Habitat &amp; Rain Log</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="row-alpha">
+            <td><strong>Park Alpha</strong></td>
+            <td>1,840</td>
+            <td>110</td>
+            <td>+6%</td>
+            <td>Normal rain; green grass</td>
+          </tr>
+          <tr id="row-beta">
+            <td><strong>Park Beta</strong></td>
+            <td>620</td>
+            <td>180</td>
+            <td>-42%</td>
+            <td>Normal rain; full waterholes &amp; lush grass</td>
+          </tr>
+          <tr id="row-gamma">
+            <td><strong>Park Gamma</strong></td>
+            <td>950</td>
+            <td>50</td>
+            <td>+4%</td>
+            <td>Normal rain; green grass</td>
+          </tr>
+          <tr id="row-delta">
+            <td><strong>Park Delta</strong></td>
+            <td>410</td>
+            <td>90</td>
+            <td>-28%</td>
+            <td>Normal rain; open savanna</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  function highlightPark(pk, btn) {
+    document.querySelectorAll('.pk-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['alpha', 'beta', 'gamma', 'delta'].forEach(name => {
+      const row = document.getElementById('row-' + name);
+      row.classList.toggle('selected-row', pk === name);
+    });
+  }
+</script>
+</body>
+</html>
